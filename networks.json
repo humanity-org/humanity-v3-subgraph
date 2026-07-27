@@ -123,7 +123,6 @@
     "Factory": {
       "address": "0xEF82b43719dd13ba33ef7D93e6f0d1f690eEa5B2",
       "startBlock": 19222570
-
     }
   },
   "anime": {
@@ -136,6 +135,12 @@
     "Factory": {
       "address": "0xd3f42c1debdcf75ab8204004b1cc9d7e7ebf17bd",
       "startBlock": 3826785
+    }
+  },
+  "humanity-main": {
+    "Factory": {
+      "address": "0x3B55327bF451D1B1ab8db78E597abf5eBaD35aF1",
+      "startBlock": 50909
     }
   }
 }
