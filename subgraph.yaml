@@ -9,11 +9,11 @@ features:
 dataSources:
   - kind: ethereum/contract
     name: Factory
-    network: humanity-mainnet
+    network: humanity-main
     source:
       abi: Factory
-      address: "0xd3f42c1debdcf75ab8204004b1cc9d7e7ebf17bd"
-      startBlock: 3826785
+      address: "0x3B55327bF451D1B1ab8db78E597abf5eBaD35aF1"
+      startBlock: 50909
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
@@ -39,7 +39,7 @@ dataSources:
 templates:
   - kind: ethereum/contract
     name: Pool
-    network: humanity-mainnet
+    network: humanity-main
     source:
       abi: Pool
     mapping:

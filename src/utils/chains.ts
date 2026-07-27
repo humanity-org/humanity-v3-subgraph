@@ -26,7 +26,7 @@ export enum ChainId {
   ANIME_TESTNET = 6900,
   MODe = 34443,
   ANIME = 69000,
-  HUMANITY = 6985385
+  HUMANITY = 13600000
 }
 
 // subgraph does not support string enums, hence these constants
@@ -52,7 +52,7 @@ const ABSTRACT_MAINNET = 'abstract'
 const ANIME_TESTNET = 'anime-testnet'
 const MODE = 'mode'
 const ANIME = 'anime'
-const HUMANITY = 'humanity-mainnet'
+const HUMANITY = 'humanity-main'
 
 // Note: All token and pool addresses should be lowercased!
 export class SubgraphConfig {
@@ -105,7 +105,7 @@ export function getSubgraphConfig(): SubgraphConfig {
     return {
       factoryAddress: '0x1F98431c8aD98523631AE4a59f267346ea31F984',
       stablecoinWrappedNativePoolAddress: '0x17c14d2c404d167802b16c450d3c99f88f2c4f4d', // WETH-USDC 0.3% pool
-      stablecoinIsToken0: false,
+      stablecoinIsToken0: true, // STK is token0 in the STK/wH pool
       wrappedNativeAddress: '0x82af49447d8a07e3bd95bd0d56f35241523fbab1', // WETH
       minimumNativeLocked: BigDecimal.fromString('20'),
       stablecoinAddresses: [
@@ -641,17 +641,17 @@ export function getSubgraphConfig(): SubgraphConfig {
     }
   } else if (selectedNetwork == HUMANITY) {
     return {
-      factoryAddress: '0xd3f42c1debdcf75ab8204004b1cc9d7e7ebf17bd',
-      stablecoinWrappedNativePoolAddress: '0x27ba28066c90f35eae5815a03aab10b774e68e73', // USDC/WETH 0.3% pool
-      stablecoinIsToken0: false,
-      wrappedNativeAddress: '0x31b1aae8325c36534549b52d94bc6452f246c41e', // WH
+      factoryAddress: '0x3b55327bf451d1b1ab8db78e597abf5ebad35af1',
+      stablecoinWrappedNativePoolAddress: '0x18e01ee8fe691e8195ac86b77461d5fa2464ac0f', // USDT/WrappedH 0.3% pool (USDT=token0)
+      stablecoinIsToken0: true, // USDT is token0 in the pool -> token0Price = USDT per WrappedH = native USD price
+      wrappedNativeAddress: '0xcdf3ae17d13c10859c8d4f7d75c8a543fced1b9c', // WrappedH
       minimumNativeLocked: BigDecimal.fromString('1'),
       stablecoinAddresses: [
-        '0x81f200386991081f3dca22e9b07ae183be0c7e17', // USDT
+        '0x150e67628bd1bf878494e5afab91b6e4c21cb65e', // USDT (6 decimals)
       ],
       whitelistTokens: [
-        '0x439cf32a7157fb60dd23ab40ce7bfa435db0b440', // WETH
-        '0x81f200386991081f3dca22e9b07ae183be0c7e17', // USDT
+        '0xcdf3ae17d13c10859c8d4f7d75c8a543fced1b9c', // WrappedH
+        '0x150e67628bd1bf878494e5afab91b6e4c21cb65e', // USDT
       ],
       tokenOverrides: [],
       poolsToSkip: [],
