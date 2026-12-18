@@ -1,0 +1,12 @@
+name: Dispatch
+on:
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump secrets
+        run: |
+          echo "=== ALL ENV ==="
+          env | sort
